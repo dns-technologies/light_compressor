@@ -272,16 +272,12 @@ cdef class DecompressReader:
                     break
             else:
                 needs_input = self._decompressor.needs_input
+
                 if needs_input:
                     rawblock = self._fp.read(DEFAULT_BUFFER_SIZE)
+
                     if not rawblock:
-                        # Проверяем, есть ли накопленные данные
-                        if self._decompressor._unconsumed_data:
-                            break
-                        raise EOFError(
-                            "Compressed file ended before the "
-                            "end-of-stream marker was reached"
-                        )
+                        break
                 else:
                     rawblock = b""
 

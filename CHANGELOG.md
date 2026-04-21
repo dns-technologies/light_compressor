@@ -5,6 +5,7 @@
 * Developer release (not public to pip)
 * Change pyo3 revision to 0.28.3
 * Refactor SNAPCompressor
+* Fix EOFError with 0 bytes fileobj
 
 ## 0.1.1.dev1
 
