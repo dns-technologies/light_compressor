@@ -89,7 +89,7 @@ jobs:
         CIBW_ARCHS_LINUX: "aarch64"
         CIBW_BEFORE_ALL: "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y"
         CIBW_ENVIRONMENT: 'PATH="$HOME/.cargo/bin:$PATH"'
-        CIBW_BEFORE_BUILD: "apt-get update && apt-get install -y libssl-dev pkg-config"
+        CIBW_BEFORE_BUILD: "yum install -y openssl-devel || dnf install -y openssl-devel || apt-get update && apt-get install -y libssl-dev pkg-config"
         CIBW_SKIP: "*-musllinux*"
         RUST_BACKTRACE: 1
 
