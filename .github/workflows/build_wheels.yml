@@ -56,7 +56,7 @@ jobs:
 
   build_linux_aarch64:
     name: Build Linux aarch64 wheels
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
       with:
@@ -82,6 +82,11 @@ jobs:
         pip install cython>=0.29.33 setuptools wheel setuptools-rust
       shell: bash
 
+    - name: Set up QEMU for ARM emulation
+      uses: docker/setup-qemu-action@v3
+      with:
+        platforms: arm64
+
     - name: Build Linux aarch64 wheels
       run: python -m cibuildwheel --output-dir wheel_prebuild --platform linux
       env:
@@ -89,7 +94,6 @@ jobs:
         CIBW_ARCHS_LINUX: "aarch64"
         CIBW_BEFORE_ALL: "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y"
         CIBW_ENVIRONMENT: 'PATH="$HOME/.cargo/bin:$PATH"'
-        CIBW_BEFORE_BUILD: "yum install -y openssl-devel || dnf install -y openssl-devel || apt-get update && apt-get install -y libssl-dev pkg-config"
         CIBW_SKIP: "*-musllinux*"
         RUST_BACKTRACE: 1
 
