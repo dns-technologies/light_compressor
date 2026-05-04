@@ -7,9 +7,13 @@ prune */target
 prune target
 
 include src/light_compressor/compressors/*.pyi
+include src/light_compressor/compressors/*.pyd
 include src/light_compressor/decompressors/*.pyi
+include src/light_compressor/decompressors/*.pyd
 recursive-include src/light_compressor *.pyi
+recursive-include src/light_compressor *.pyd
 recursive-include src/light_compressor/*/ *.pyi
+recursive-include src/light_compressor/*/ *.pyd
 
 exclude src/light_compressor/compressors/*.c
 exclude src/light_compressor/compressors/*.pyx

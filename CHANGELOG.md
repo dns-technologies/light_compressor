@@ -1,5 +1,13 @@
 # Version History
 
+## 0.1.1.dev3
+
+* Developer release (not public to pip)
+* Add build wheels for manylinux aarch64
+* Update build_wheels.yml
+* Update MANIFEST.in
+* Update README.md
+
 ## 0.1.1.dev2
 
 * Developer release (not public to pip)

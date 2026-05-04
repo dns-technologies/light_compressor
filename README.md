@@ -98,3 +98,13 @@ From git
 ```bash
 pip install git+https://github.com/dns-technologies/light_compressor
 ```
+
+## Dependencies
+
+- cffi>=1.17.1
+- lz4>=4.4.3
+- zstandard>=0.23.0
+
+## License
+
+MIT
