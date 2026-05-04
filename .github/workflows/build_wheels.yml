@@ -56,7 +56,7 @@ jobs:
 
   build_linux_aarch64:
     name: Build Linux aarch64 wheels
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     steps:
     - uses: actions/checkout@v4
       with:
@@ -81,11 +81,6 @@ jobs:
         python -m pip install --upgrade pip
         pip install cython>=0.29.33 setuptools wheel setuptools-rust
       shell: bash
-
-    - name: Set up QEMU for ARM emulation
-      uses: docker/setup-qemu-action@v3
-      with:
-        platforms: arm64
 
     - name: Build Linux aarch64 wheels
       run: python -m cibuildwheel --output-dir wheel_prebuild --platform linux
