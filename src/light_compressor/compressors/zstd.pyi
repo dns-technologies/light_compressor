@@ -7,14 +7,9 @@ from ..common import CompressionLevel
 class ZSTDCompressor:
     """ZSTD data_chunk compressor."""
 
-    context: object
     compression_level: int
+    context: object
     decompressed_size: int
-    _out_buffer_struct: object
-    _in_buffer_struct: object
-    _dst_buffer: object
-    _src_buffer: object
-    _dst_capacity: int
 
     def __init__(
         self,
@@ -27,7 +22,7 @@ class ZSTDCompressor:
     def send_chunks(
         self,
         bytes_data: Iterable[bytes],
-    ) -> Generator[bytes, None, None]:
+    ) -> Generator[memoryview, None, None]:
         """Generate compressed chunks from bytes chunks."""
 
         ...

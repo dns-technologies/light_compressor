@@ -1,5 +1,10 @@
 # Version History
 
+## 0.1.1.dev4
+
+* Developer release (not public to pip)
+* Optimize ZSTDCompressor
+
 ## 0.1.1.dev3
 
 * Developer release (not public to pip)
